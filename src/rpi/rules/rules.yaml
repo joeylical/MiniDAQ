@@ -1,0 +1,32 @@
+# MiniDAQ 规则引擎配置示例
+# 参见 design/minidaq/22-control-safety-rules.md
+
+rules:
+  - name: high_motor_temperature
+    condition: "metrics.motor_temp_c > 60"
+    action: "set_fan_pwm:100"
+    severity: warning
+    hysteresis: 3.0
+    duration_s: 0
+
+  - name: critical_vibration
+    condition: "metrics.vibration_rms_g > 1.5"
+    action: "stop_pump"
+    severity: critical
+    hysteresis: 0.1
+    duration_s: 0
+    latch: true
+
+  - name: emergency_stop
+    condition: "status.emergency_stop == true"
+    action: "shutdown_all_outputs"
+    severity: critical
+    latch: true
+
+  - name: over_current
+    condition: "metrics.current_ma > 800"
+    action: "open_relay"
+    severity: critical
+    hysteresis: 20.0
+    duration_s: 0
+    latch: true

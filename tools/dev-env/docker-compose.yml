@@ -1,0 +1,25 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: minidaq-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"   # WebSocket (reserved, not enabled by default)
+    volumes:
+      - ./mosquitto:/mosquitto/config:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------
+  # Future services (uncomment when needed)
+  # -----------------------------------------------------------------------
+  # modbus-sim-server:   # software Modbus TCP slave for Modbus collector dev
+  #   image: ...
+  #
+  # influxdb:            # time-series store for collector output inspection
+  #   image: influxdb:2
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
