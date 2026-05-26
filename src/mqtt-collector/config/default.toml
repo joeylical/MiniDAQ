@@ -1,0 +1,4 @@
+[mqtt]
+host = "host.docker.internal"
+port = 1883
+client_id = "mqtt-collector"

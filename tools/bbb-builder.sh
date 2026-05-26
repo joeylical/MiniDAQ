@@ -9,7 +9,7 @@ if ! command -v docker >/dev/null 2>&1; then
   exit 1
 fi
 
-run_flags=(--rm -v "$PWD:$WORKDIR" -w "$WORKDIR")
+run_flags=(--rm --init -v "$PWD:$WORKDIR" -w "$WORKDIR")
 if [[ -t 0 && -t 1 ]]; then
   run_flags+=(-it)
 fi
